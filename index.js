@@ -81,28 +81,33 @@ function render_template(basename, data = {}, options = {}) {
  * @returns {Promise<string>} The rendered template.
  */
 async function render_template_async(basename, data = {}, options = {}) {
-    if (typeof basename !== 'string' || basename.trim() === '') {
-        throw new Error('Invalid basename: must be a non-empty string');
-    }
-    if (typeof options !== 'object' || options === null) {
-        throw new Error('Invalid options: must be an object');
-    }
+  if (typeof basename !== "string" || basename.trim() === "") {
+    throw new Error("Invalid basename: must be a non-empty string");
+  }
+  if (typeof options !== "object" || options === null) {
+    throw new Error("Invalid options: must be an object");
+  }
 
-    const templateFilename = path.resolve(
-        options.template_path || module.exports.options.template_path,
-        basename + (options.template_extension || module.exports.options.template_extension)
-    );
+  const templateFilename = path.resolve(
+    options.template_path || module.exports.options.template_path,
+    basename +
+      (options.template_extension || module.exports.options.template_extension),
+  );
 
-    let templateContent;
-    try {
-        templateContent = await fs.promises.readFile(templateFilename, 'utf8');
-    } catch (error) {
-        if (error.code === 'ENOENT') {
-            throw new Error(`Template file not found: ${templateFilename}`, { cause: error });
-        }
-        throw new Error(`Error reading template file: ${error.message}`, { cause: error });
+  let templateContent;
+  try {
+    templateContent = await fs.promises.readFile(templateFilename, "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      throw new Error(`Template file not found: ${templateFilename}`, {
+        cause: error,
+      });
     }
-    return module.exports.render(templateContent, data, options);
+    throw new Error(`Error reading template file: ${error.message}`, {
+      cause: error,
+    });
+  }
+  return module.exports.render(templateContent, data, options);
 }
 
 /**

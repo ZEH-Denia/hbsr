@@ -161,12 +161,12 @@ describe("render_template_async", () => {
   it("reads the default template asynchronously and renders it", async () => {
     fs.promises.readFile.mockResolvedValueOnce("Hello, {{name}}!");
 
-    await expect(render_template_async("letter", { name: "Ada" })).resolves.toBe(
-      "Hello, Ada!"
-    );
+    await expect(
+      render_template_async("letter", { name: "Ada" }),
+    ).resolves.toBe("Hello, Ada!");
     expect(fs.promises.readFile).toHaveBeenCalledWith(
       path.resolve("templates", "letter.hbs"),
-      "utf8"
+      "utf8",
     );
     expect(fs.readFileSync).not.toHaveBeenCalled();
   });
@@ -176,18 +176,20 @@ describe("render_template_async", () => {
     fs.promises.readFile.mockResolvedValueOnce("{{greeting}}");
 
     await expect(
-      render_template_async("home", { greeting: "Hello" }, options)
+      render_template_async("home", { greeting: "Hello" }, options),
     ).resolves.toBe("Hello");
     expect(fs.promises.readFile).toHaveBeenCalledWith(
       path.resolve("views", "home.html"),
-      "utf8"
+      "utf8",
     );
   });
 
   it("rejects invalid arguments before reading a file", async () => {
-    await expect(render_template_async("  ")).rejects.toThrow("Invalid basename");
+    await expect(render_template_async("  ")).rejects.toThrow(
+      "Invalid basename",
+    );
     await expect(render_template_async("home", {}, null)).rejects.toThrow(
-      "Invalid options"
+      "Invalid options",
     );
     expect(fs.promises.readFile).not.toHaveBeenCalled();
   });
@@ -195,14 +197,14 @@ describe("render_template_async", () => {
   it("identifies the missing template", async () => {
     fs.promises.readFile.mockRejectedValueOnce({ code: "ENOENT" });
     await expect(render_template_async("missing")).rejects.toThrow(
-      `Template file not found: ${path.resolve("templates", "missing.hbs")}`
+      `Template file not found: ${path.resolve("templates", "missing.hbs")}`,
     );
   });
 
   it("reports other read failures", async () => {
     fs.promises.readFile.mockRejectedValueOnce(new Error("read failed"));
     await expect(render_template_async("home")).rejects.toThrow(
-      "Error reading template file: read failed"
+      "Error reading template file: read failed",
     );
   });
 

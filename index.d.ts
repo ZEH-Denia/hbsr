@@ -10,10 +10,18 @@ declare module "hbsr";
  * 
  * @returns string by filling template file.
  */
-export function render_template(basename: string, data?: any, options?: any): string;
+export function render_template(
+  basename: string,
+  data?: any,
+  options?: any,
+): string;
 
 /** Read a template asynchronously and resolve with the rendered string. */
-export function render_template_async(basename: string, data?: any, options?: any): Promise<string>;
+export function render_template_async(
+  basename: string,
+  data?: any,
+  options?: any,
+): Promise<string>;
 
 /**
  * Renders a template with the given data.
